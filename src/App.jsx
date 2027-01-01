@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import emailjs from "@emailjs/browser";
 import confetti from "canvas-confetti";
@@ -52,6 +52,7 @@ export default function App() {
     return localStorage.getItem("proposal_theme") || "dark";
   });
   const [musicPlaying, setMusicPlaying] = useState(false);
+  const musicStoppedByUser = useRef(false);
   const [enteredName, setEnteredName] = useState("");
 
   // --- Growing Yes / Shrinking No Button State ---
@@ -216,10 +217,19 @@ export default function App() {
 
   // --- Audio Functions ---
   // Background theme song: "In My Feelings" by Drake, played through the
-  // official YouTube embed below. Browsers block autoplay with sound, so it
-  // starts when the music button in the header is tapped.
+  // official YouTube embed below. Browsers block autoplay with sound, so the
+  // closest possible is starting it on the first tap/keypress anywhere on the
+  // page. The header music button can stop it, and once stopped by hand it
+  // will not restart on its own.
   const handleMusicToggle = () => {
+    musicStoppedByUser.current = musicPlaying;
     setMusicPlaying((playing) => !playing);
+  };
+
+  const startMusicOnFirstInteraction = (event) => {
+    if (musicPlaying || musicStoppedByUser.current) return;
+    if (event.target.closest?.('[aria-label="Toggle background music"]')) return;
+    setMusicPlaying(true);
   };
 
   const handleBtnClick = () => {
@@ -340,7 +350,11 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen radial-bg text-gray-800 dark:text-gray-100 flex flex-col justify-between relative overflow-hidden transition-colors duration-500 font-sans">
+    <div
+      className="min-h-screen radial-bg text-gray-800 dark:text-gray-100 flex flex-col justify-between relative overflow-hidden transition-colors duration-500 font-sans"
+      onPointerDown={startMusicOnFirstInteraction}
+      onKeyDown={startMusicOnFirstInteraction}
+    >
       <BackgroundParticles />
       <HeartCursorTrail />
 
