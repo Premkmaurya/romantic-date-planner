@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
 
 export default function ProposalStep({ name, handleProposalAccept, noClickCount = 0, handleNoClick, tooltipText }) {
+  const trimmedName = (name || "Anibal").trim() || "Anibal";
+  const displayName = trimmedName.charAt(0).toUpperCase() + trimmedName.slice(1);
   const yesFontSize = Math.min(16 + noClickCount * 4, 42);
   const yesPaddingY = Math.min(16 + noClickCount * 3.5, 34);
   const yesPaddingX = Math.min(40 + noClickCount * 7, 72);
@@ -29,7 +31,7 @@ export default function ProposalStep({ name, handleProposalAccept, noClickCount 
       </motion.div>
 
       <h1 className="text-3xl sm:text-4xl font-extrabold font-serif text-gray-900 dark:text-white mb-3 tracking-wide leading-tight">
-        Will you ready to travel the world with me? ❤️
+        Will you ready to travel the world with me, {displayName}? ❤️
       </h1>
       <p className="text-gray-600 dark:text-gray-400 font-medium mb-8">
         I have something special planned for us.
