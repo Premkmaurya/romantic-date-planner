@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { Award, Clock, Download, Heart } from "lucide-react";
+import { Award, Clock, Heart } from "lucide-react";
 
 export default function CelebrationStep({
   countdown,
@@ -9,7 +9,6 @@ export default function CelebrationStep({
   selectedMeal,
   getMealEmoji,
   getMealTitle,
-  handleDownloadCertificate,
 }) {
   return (
     <motion.div
@@ -128,20 +127,10 @@ export default function CelebrationStep({
         </div>
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-3 justify-center items-center">
-        <button
-          onClick={handleDownloadCertificate}
-          className="w-full sm:w-auto px-5 py-3 rounded-xl font-bold bg-white/70 dark:bg-gray-950/30 hover:bg-rose-500/10 border border-rose-500/20 text-rose-500 transition-all cursor-pointer flex items-center justify-center gap-2 text-sm shadow-sm active:scale-[0.98]"
-        >
-          <Download size={16} />
-          <span>Download Invitation</span>
-        </button>
-      </div>
-
       <motion.div
         animate={{ scale: [1, 1.05, 1] }}
         transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-        className="mt-8 text-rose-500 font-serif font-extrabold text-lg block tracking-wide"
+        className="mt-6 text-rose-500 font-serif font-extrabold text-lg block tracking-wide"
       >
         Can't wait ❤️
       </motion.div>

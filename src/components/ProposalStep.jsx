@@ -1,9 +1,14 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
-import { motion as m } from 'framer-motion';
 
-export default function ProposalStep({ name, handleProposalAccept, noBtnRef, isNoBtnMoved, noBtnPos, handleNoButtonEscape, tooltipText }) {
+export default function ProposalStep({ name, handleProposalAccept, noClickCount = 0, handleNoClick, tooltipText }) {
+  const yesFontSize = Math.min(16 + noClickCount * 4, 42);
+  const yesPaddingY = Math.min(16 + noClickCount * 3.5, 34);
+  const yesPaddingX = Math.min(40 + noClickCount * 7, 72);
+  const yesIconSize = Math.min(18 + noClickCount * 3, 38);
+  const noScale = Math.max(0.2, Math.pow(0.82, noClickCount));
+
   return (
     <motion.div
       key="step1"
@@ -30,30 +35,49 @@ export default function ProposalStep({ name, handleProposalAccept, noBtnRef, isN
         I have something special planned for us.
       </p>
 
-      <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative min-h-[60px]">
-        <button
+      <div className="flex flex-wrap items-center justify-center gap-4 relative min-h-[60px]">
+        <motion.button
           onClick={handleProposalAccept}
-          className="w-full sm:w-auto px-10 py-4 rounded-full font-bold text-white bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 shadow-lg shadow-rose-500/20 hover:shadow-xl active:scale-[0.98] hover:scale-[1.03] transition-all duration-300 cursor-pointer flex items-center justify-center gap-2 group text-base"
+          animate={{
+            fontSize: `${yesFontSize}px`,
+            paddingTop: `${yesPaddingY}px`,
+            paddingBottom: `${yesPaddingY}px`,
+            paddingLeft: `${yesPaddingX}px`,
+            paddingRight: `${yesPaddingX}px`,
+          }}
+          whileHover={{ scale: 1.03 }}
+          whileTap={{ scale: 0.97 }}
+          transition={{ type: "spring", stiffness: 260, damping: 20 }}
+          className="max-w-full rounded-full font-bold text-white bg-gradient-to-r from-rose-500 to-pink-600 hover:from-rose-600 hover:to-pink-700 shadow-lg shadow-rose-500/20 hover:shadow-xl transition-[background-color,box-shadow,color] duration-300 cursor-pointer flex items-center justify-center gap-2 group whitespace-nowrap"
         >
-          <Heart size={18} className="fill-current group-hover:scale-125 transition-transform" />
+          <Heart
+            size={yesIconSize}
+            className="fill-current group-hover:scale-125 transition-all duration-300 shrink-0"
+          />
           <span>Yes ❤️</span>
-        </button>
+        </motion.button>
 
         <motion.button
-          ref={noBtnRef}
-          onTouchStart={(e) => { e.preventDefault(); handleNoButtonEscape(e); }}
-          animate={isNoBtnMoved ? { x: noBtnPos.x, y: noBtnPos.y } : { x: 0, y: 0 }}
-          transition={{ type: "spring", stiffness: 220, damping: 18 }}
-          className={`w-full sm:w-auto px-10 py-4 rounded-full font-bold transition-all duration-300 border focus:outline-none ${
-            isNoBtnMoved
-            ? 'fixed z-50 bg-white/90 dark:bg-gray-900/90 text-rose-500 border-rose-400/40 shadow-xl backdrop-blur-md px-6 py-2.5 text-sm'
-            : 'bg-transparent text-gray-600 dark:text-gray-300 border-gray-300 dark:border-gray-700 hover:bg-gray-100 dark:hover:bg-gray-800 text-base'
-          }`}
-          style={{ touchAction: 'none' }}
+          onClick={handleNoClick}
+          animate={{ scale: noScale }}
+          whileTap={{ scale: noScale * 0.92 }}
+          transition={{ type: "spring", stiffness: 260, damping: 20 }}
+          className="px-10 py-4 rounded-full font-bold border border-gray-300 dark:border-gray-700 bg-transparent text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 focus:outline-none cursor-pointer whitespace-nowrap text-base transition-colors duration-200 origin-center"
         >
-          {isNoBtnMoved ? tooltipText : "No 😅"}
+          No 😅
         </motion.button>
       </div>
+
+      {tooltipText && (
+        <motion.p
+          key={noClickCount}
+          initial={{ opacity: 0, y: 6 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="mt-5 text-sm font-semibold text-rose-500 dark:text-rose-400"
+        >
+          {tooltipText}
+        </motion.p>
+      )}
     </motion.div>
   );
 }
