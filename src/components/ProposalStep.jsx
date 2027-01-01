@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Heart } from 'lucide-react';
 
 export default function ProposalStep({ name, handleProposalAccept, noClickCount = 0, handleNoClick, tooltipText }) {
-  const trimmedName = (name || "Anibal").trim() || "Anibal";
+  const trimmedName = (name || "Anibel").trim() || "Anibel";
   const displayName = trimmedName.charAt(0).toUpperCase() + trimmedName.slice(1);
   const yesFontSize = Math.min(16 + noClickCount * 4, 42);
   const yesPaddingY = Math.min(16 + noClickCount * 3.5, 34);

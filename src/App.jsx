@@ -17,8 +17,9 @@ export default function App() {
   // --- Personalized Name Loading ---
   const [name, setName] = useState(() => {
     const queryName = new URLSearchParams(window.location.search).get("name");
-    if (queryName) return queryName;
-    return localStorage.getItem("proposal_name") || "anibal";
+    const storedName = queryName || localStorage.getItem("proposal_name") || "Anibel";
+    // Correct the earlier misspelling, including names already saved in the browser.
+    return storedName.trim().toLowerCase() === "anibal" ? "Anibel" : storedName;
   });
 
   // --- Step Loading ---
