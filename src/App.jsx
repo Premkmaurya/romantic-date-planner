@@ -53,6 +53,7 @@ export default function App() {
   });
   const [musicPlaying, setMusicPlaying] = useState(false);
   const musicStoppedByUser = useRef(false);
+  const themeSongRef = useRef(null);
   const [enteredName, setEnteredName] = useState("");
 
   // --- Growing Yes / Shrinking No Button State ---
@@ -216,11 +217,9 @@ export default function App() {
   }, [step, selectedDate, selectedTime]);
 
   // --- Audio Functions ---
-  // Background theme song: "In My Feelings" by Drake, played through the
-  // official YouTube embed below. Browsers block autoplay with sound, so the
-  // closest possible is starting it on the first tap/keypress anywhere on the
-  // page. The header music button can stop it, and once stopped by hand it
-  // will not restart on its own.
+  // Browsers block autoplay with sound, so playback starts on the first
+  // tap/keypress anywhere on the page. The header music button can stop it,
+  // and once stopped by hand it will not restart on its own.
   const handleMusicToggle = () => {
     musicStoppedByUser.current = musicPlaying;
     setMusicPlaying((playing) => !playing);
@@ -235,6 +234,19 @@ export default function App() {
   const handleBtnClick = () => {
     audio.playClick();
   };
+
+  useEffect(() => {
+    const themeSong = themeSongRef.current;
+    if (!themeSong) return;
+
+    if (musicPlaying) {
+      themeSong.play().catch((error) => {
+        console.warn("Unable to play the background theme song:", error);
+      });
+    } else {
+      themeSong.pause();
+    }
+  }, [musicPlaying]);
 
   // --- No Button Click Logic (Stay in Place, Grow Yes & Shrink No) ---
   const handleNoClick = () => {
@@ -425,7 +437,6 @@ export default function App() {
         setTheme={setTheme}
         musicPlaying={musicPlaying}
         handleMusicToggle={handleMusicToggle}
-        handleBtnClick={handleBtnClick}
       />
 
       <main className="flex-grow flex items-center justify-center p-4 z-10">
@@ -480,17 +491,12 @@ export default function App() {
         </AnimatePresence>
       </main>
 
-      {musicPlaying && (
-        <div className="fixed bottom-4 right-4 z-40 w-44 sm:w-56 overflow-hidden rounded-2xl shadow-2xl shadow-rose-500/30 ring-1 ring-rose-500/30">
-          <iframe
-            className="aspect-video w-full"
-            src="https://www.youtube.com/embed/SD1tkI5-3dI?autoplay=1&loop=1&playlist=SD1tkI5-3dI&rel=0&playsinline=1"
-            title="In My Feelings - Drake"
-            allow="autoplay; encrypted-media; picture-in-picture"
-            allowFullScreen
-          />
-        </div>
-      )}
+      <audio
+        ref={themeSongRef}
+        src="/audio/in-my-feelings-cover.mp3"
+        loop
+        preload="none"
+      />
 
       <footer className="w-full py-4 text-center text-[10px] text-gray-400 dark:text-gray-600 z-10 pointer-events-none select-none">
         Developed with love for romantic couples • Design: Glassmorphism and Framer Motion

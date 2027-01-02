@@ -1,7 +1,7 @@
 import React from 'react';
-import { Heart, Volume2, VolumeX, Sun, Moon } from 'lucide-react';
+import { Heart, Volume2, VolumeX } from 'lucide-react';
 
-export default function HeaderActions({ theme, setTheme, musicPlaying, handleMusicToggle, handleBtnClick }) {
+export default function HeaderActions({ musicPlaying, handleMusicToggle }) {
   return (
     <header className="w-full px-6 py-4 flex justify-between items-center z-20">
       <div className="flex items-center gap-2 text-rose-500 font-serif font-bold text-xl">
@@ -28,14 +28,6 @@ export default function HeaderActions({ theme, setTheme, musicPlaying, handleMus
           )}
         </button>
 
-        <button
-          onClick={() => { handleBtnClick(); setTheme(theme === 'dark' ? 'light' : 'dark'); }}
-          className="p-2.5 rounded-full glass-card text-gray-600 dark:text-gray-400 hover:text-rose-500 hover:bg-rose-500/5 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-rose-500/50"
-          title={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-          aria-label="Toggle dark mode"
-        >
-          {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
       </div>
     </header>
   );
